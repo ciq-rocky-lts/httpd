@@ -13,7 +13,7 @@
 Summary:              Apache HTTP Server
 Name:                 httpd
 Version:              2.4.62
-Release:              4.2%{?dist}.4
+Release:              4.3%{?dist}.4
 URL:                  https://httpd.apache.org/
 Source0:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -151,6 +151,8 @@ Patch219: httpd-2.4.62-CVE-2026-44185.patch
 Patch220: httpd-2.4.62-CVE-2026-44186.patch
 # CVE-2026-44119 — upstream backport
 Patch221: httpd-2.4.62-CVE-2026-44119.patch
+# CVE-2026-137827 — upstream backport (mod_remoteip half of 2bdd1d8a4b)
+Patch234: httpd-2.4.62-CVE-2026-137827.patch
 
 License:              ASL 2.0
 BuildRequires:        gcc, autoconf, pkgconfig, findutils, xmlto
@@ -333,6 +335,7 @@ written in the Lua programming language.
 %patch219 -p1 -b .CVE-2026-44185
 %patch220 -p1 -b .CVE-2026-44186
 %patch221 -p1 -b .CVE-2026-44119
+%patch234 -p1 -b .CVE-2026-137827
 
 # Patch in the vendor string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -894,6 +897,9 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Thu Dec 10 2026 Jeff Uphoff <juphoff@ciq.com> - 2.4.62-4.3.4
+- Fix CVE-2026-137827
+
 * Mon Nov 09 2026 Andrew Jorgensen <ajorgens@ciq.com> - 2.4.62-4.2.4
 - Fix CVE-2025-65082
 - Fix CVE-2025-66200
