@@ -13,7 +13,7 @@
 Summary:              Apache HTTP Server
 Name:                 httpd
 Version:              2.4.62
-Release:              4.1%{?dist}.4
+Release:              4.2%{?dist}.4
 URL:                  https://httpd.apache.org/
 Source0:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -149,6 +149,9 @@ Patch218: httpd-2.4.62-CVE-2026-42536.patch
 Patch219: httpd-2.4.62-CVE-2026-44185.patch
 # CVE-2026-44186 — upstream backport
 Patch220: httpd-2.4.62-CVE-2026-44186.patch
+# CVE-2026-137827 — mod_remoteip half of upstream commit 2bdd1d8a4be2c35a35a0d4267e545e21c10e4571 (2.4.72)
+# (numbered 230 to avoid colliding with Patch221-229 in open MR !16)
+Patch230: httpd-2.4.62-CVE-2026-137827.patch
 
 License:              ASL 2.0
 BuildRequires:        gcc, autoconf, pkgconfig, findutils, xmlto
@@ -330,6 +333,7 @@ written in the Lua programming language.
 %patch218 -p1 -b .CVE-2026-42536
 %patch219 -p1 -b .CVE-2026-44185
 %patch220 -p1 -b .CVE-2026-44186
+%patch230 -p1 -b .CVE-2026-137827
 
 # Patch in the vendor string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -891,6 +895,9 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Thu Dec 10 2026 Jeff Uphoff <juphoff@ciq.com> - 1:2.4.62-4.2.4
+- Fix CVE-2026-137827
+
 * Sun Aug 16 2026 Jason Rodriguez <jrodriguez@ciq.com> - 1:2.4.62-4.1.4
 - Fix CVE-2025-58098
 - Fix CVE-2025-65082
