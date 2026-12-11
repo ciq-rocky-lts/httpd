@@ -13,7 +13,7 @@
 Summary:              Apache HTTP Server
 Name:                 httpd
 Version:              2.4.62
-Release:              4.3%{?dist}.4
+Release:              4.4%{?dist}.4
 URL:                  https://httpd.apache.org/
 Source0:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -151,8 +151,24 @@ Patch219: httpd-2.4.62-CVE-2026-44185.patch
 Patch220: httpd-2.4.62-CVE-2026-44186.patch
 # CVE-2026-44119 — upstream backport
 Patch221: httpd-2.4.62-CVE-2026-44119.patch
+# CVE-2026-46729
+Patch223: httpd-2.4.62-CVE-2026-46729.patch
+# CVE-2026-56153
+Patch224: httpd-2.4.62-CVE-2026-56153.patch
+# CVE-2026-63292, CVE-2026-109163
+Patch225: httpd-2.4.62-CVE-2026-63292.patch
+# CVE-2026-63686
+Patch226: httpd-2.4.62-CVE-2026-63686.patch
+# CVE-2026-63718
+Patch227: httpd-2.4.62-CVE-2026-63718.patch
+# CVE-2026-73636, CVE-2026-48005, CVE-2026-73637 - mod_auth_digest rework (upstream r1937721)
+Patch228: httpd-2.4.62-CVE-2026-73636.patch
+# CVE-2026-56154
+Patch229: httpd-2.4.62-CVE-2026-56154.patch
 # CVE-2026-137827 — upstream backport (mod_remoteip half of 2bdd1d8a4b)
 Patch234: httpd-2.4.62-CVE-2026-137827.patch
+# CVE-2026-121991 - adapted from github.com: https://github.com/apache/httpd/commit/3223ae017bad2f5b205216213e72be7ae90ce378.patch (relative to the source it omits 24 changed lines)
+Patch235: httpd-2.4.62-CVE-2026-121991.patch
 
 License:              ASL 2.0
 BuildRequires:        gcc, autoconf, pkgconfig, findutils, xmlto
@@ -335,7 +351,15 @@ written in the Lua programming language.
 %patch219 -p1 -b .CVE-2026-44185
 %patch220 -p1 -b .CVE-2026-44186
 %patch221 -p1 -b .CVE-2026-44119
+%patch223 -p1 -b .CVE-2026-46729
+%patch224 -p1 -b .CVE-2026-56153
+%patch225 -p1 -b .CVE-2026-63292
+%patch226 -p1 -b .CVE-2026-63686
+%patch227 -p1 -b .CVE-2026-63718
+%patch228 -p1 -b .CVE-2026-73636
+%patch229 -p1 -b .CVE-2026-56154
 %patch234 -p1 -b .CVE-2026-137827
+%patch235 -p1 -b .CVE-2026-121991
 
 # Patch in the vendor string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -897,6 +921,24 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 2.4.62-4.4.4
+- Fix CVE-2026-46729
+- Fix CVE-2026-56153
+- Fix CVE-2026-63292
+- Fix CVE-2026-63686
+- Fix CVE-2026-63718
+- Fix CVE-2026-73636
+- Fix CVE-2026-48005
+- Fix CVE-2026-73637
+- Fix CVE-2026-56154
+- Fix CVE-2026-121991
+- Fix CVE-2026-109163
+- mod_auth_digest rework (CVE-2026-73636, CVE-2026-48005, CVE-2026-73637):
+  AuthDigestQop with a value other than 'auth' and a Mutex of type
+  authdigest-opaque are now config errors and stop httpd starting; Digest
+  clients that send no qop (RFC 2069) get 401. Check before updating:
+  grep -RniE 'AuthDigestQop|authdigest-opaque' /etc/httpd
+
 * Thu Dec 10 2026 Jeff Uphoff <juphoff@ciq.com> - 2.4.62-4.3.4
 - Fix CVE-2026-137827
 
