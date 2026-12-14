@@ -13,7 +13,7 @@
 Summary:              Apache HTTP Server
 Name:                 httpd
 Version:              2.4.62
-Release:              4.4%{?dist}.4
+Release:              4.6%{?dist}.4
 URL:                  https://httpd.apache.org/
 Source0:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -169,6 +169,14 @@ Patch229: httpd-2.4.62-CVE-2026-56154.patch
 Patch234: httpd-2.4.62-CVE-2026-137827.patch
 # CVE-2026-121991 - adapted from github.com: https://github.com/apache/httpd/commit/3223ae017bad2f5b205216213e72be7ae90ce378.patch (relative to the source it omits 24 changed lines)
 Patch235: httpd-2.4.62-CVE-2026-121991.patch
+# CVE-2024-42516 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2024-42516.patch
+Patch236: httpd-2.4.62-CVE-2024-42516.patch
+# CVE-2026-43951 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-43951.patch
+Patch237: httpd-2.4.62-CVE-2026-43951.patch
+# CVE-2026-29167 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-29167.patch
+Patch238: httpd-2.4.62-CVE-2026-29167.patch
+# CVE-2026-130807 - verbatim upstream apache/httpd 2.4.x commit 8c197121a5f6eb4471b95ff2871ef4f5dff08c76 (fixed in 2.4.72): https://github.com/apache/httpd/commit/8c197121a5f6eb4471b95ff2871ef4f5dff08c76.patch
+Patch239: httpd-2.4.62-CVE-2026-130807.patch
 
 License:              ASL 2.0
 BuildRequires:        gcc, autoconf, pkgconfig, findutils, xmlto
@@ -360,6 +368,10 @@ written in the Lua programming language.
 %patch229 -p1 -b .CVE-2026-56154
 %patch234 -p1 -b .CVE-2026-137827
 %patch235 -p1 -b .CVE-2026-121991
+%patch236 -p1 -b .CVE-2024-42516
+%patch237 -p1 -b .CVE-2026-43951
+%patch238 -p1 -b .CVE-2026-29167
+%patch239 -p1 -b .CVE-2026-130807
 
 # Patch in the vendor string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -921,6 +933,14 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Mon Dec 14 2026 pmp <packager@ciq.com> - 2.4.62-4.6.4
+- Fix CVE-2026-130807
+
+* Sun Dec 13 2026 pmp <packager@ciq.com> - 2.4.62-4.5.4
+- Fix CVE-2024-42516
+- Fix CVE-2026-43951
+- Fix CVE-2026-29167
+
 * Fri Dec 11 2026 pmp <packager@ciq.com> - 2.4.62-4.4.4
 - Fix CVE-2026-46729
 - Fix CVE-2026-56153
