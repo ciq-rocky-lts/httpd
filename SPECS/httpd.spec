@@ -13,7 +13,7 @@
 Summary:              Apache HTTP Server
 Name:                 httpd
 Version:              2.4.62
-Release:              4.2%{?dist}.4
+Release:              4.3%{?dist}.4
 URL:                  https://httpd.apache.org/
 Source0:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -152,6 +152,24 @@ Patch220: httpd-2.4.62-CVE-2026-44186.patch
 # CVE-2026-137827 — mod_remoteip half of upstream commit 2bdd1d8a4be2c35a35a0d4267e545e21c10e4571 (2.4.72)
 # (numbered 230 to avoid colliding with Patch221-229 in open MR !16)
 Patch230: httpd-2.4.62-CVE-2026-137827.patch
+# CVE-2026-43951 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-43951.patch
+Patch231: httpd-2.4.62-CVE-2026-43951.patch
+# CVE-2026-29167 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-29167.patch
+Patch232: httpd-2.4.62-CVE-2026-29167.patch
+# CVE-2024-42516 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2024-42516.patch
+Patch233: httpd-2.4.62-CVE-2024-42516.patch
+# CVE-2026-56153 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-56153.patch
+Patch234: httpd-2.4.62-CVE-2026-56153.patch
+# CVE-2026-46729 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-46729.patch
+Patch235: httpd-2.4.62-CVE-2026-46729.patch
+# CVE-2026-63292 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-63292.patch
+Patch236: httpd-2.4.62-CVE-2026-63292.patch
+# CVE-2026-63686 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-63686.patch
+Patch237: httpd-2.4.62-CVE-2026-63686.patch
+# CVE-2026-63718 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-63718.patch
+Patch238: httpd-2.4.62-CVE-2026-63718.patch
+# CVE-2026-56154 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-56154.patch
+Patch239: httpd-2.4.62-CVE-2026-56154.patch
 
 License:              ASL 2.0
 BuildRequires:        gcc, autoconf, pkgconfig, findutils, xmlto
@@ -334,6 +352,15 @@ written in the Lua programming language.
 %patch219 -p1 -b .CVE-2026-44185
 %patch220 -p1 -b .CVE-2026-44186
 %patch230 -p1 -b .CVE-2026-137827
+%patch231 -p1 -b .CVE-2026-43951
+%patch232 -p1 -b .CVE-2026-29167
+%patch233 -p1 -b .CVE-2024-42516
+%patch234 -p1 -b .CVE-2026-56153
+%patch235 -p1 -b .CVE-2026-46729
+%patch236 -p1 -b .CVE-2026-63292
+%patch237 -p1 -b .CVE-2026-63686
+%patch238 -p1 -b .CVE-2026-63718
+%patch239 -p1 -b .CVE-2026-56154
 
 # Patch in the vendor string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -895,6 +922,17 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Mon Dec 14 2026 pmp <packager@ciq.com> - 2.4.62-4.3.4
+- Fix CVE-2026-43951
+- Fix CVE-2026-29167
+- Fix CVE-2024-42516
+- Fix CVE-2026-56153
+- Fix CVE-2026-46729
+- Fix CVE-2026-63292
+- Fix CVE-2026-63686
+- Fix CVE-2026-63718
+- Fix CVE-2026-56154
+
 * Thu Dec 10 2026 Jeff Uphoff <juphoff@ciq.com> - 1:2.4.62-4.2.4
 - Fix CVE-2026-137827
 
