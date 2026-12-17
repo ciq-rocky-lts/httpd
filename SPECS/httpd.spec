@@ -19,7 +19,7 @@
 Summary: Apache HTTP Server
 Name: httpd
 Version: 2.4.6
-Release: 99.2%{?dist}.12
+Release: 99.3%{?dist}.12
 URL: http://httpd.apache.org/
 Source0: http://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1: centos-noindex.tar.gz
@@ -292,6 +292,18 @@ Patch324: httpd-2.4.6-CVE-2026-42536.patch
 Patch325: httpd-2.4.6-CVE-2026-44185.patch
 # CVE-2026-44186 — upstream backport
 Patch326: httpd-2.4.6-CVE-2026-44186.patch
+# CVE-2026-46729
+Patch327: httpd-2.4.6-CVE-2026-46729.patch
+# CVE-2026-56153
+Patch328: httpd-2.4.6-CVE-2026-56153.patch
+# CVE-2026-63292
+Patch329: httpd-2.4.6-CVE-2026-63292.patch
+# CVE-2026-63686
+Patch330: httpd-2.4.6-CVE-2026-63686.patch
+# CVE-2026-56154
+Patch331: httpd-CVE-2026-56154-adapted.patch
+# CVE-2021-33193
+Patch332: httpd-2.4.6-CVE-2021-33193.patch
 
 License: ASL 2.0
 Group: System Environment/Daemons
@@ -594,6 +606,12 @@ rm modules/ssl/ssl_engine_dh.c
 %patch324 -p1 -b .CVE-2026-42536
 %patch325 -p1 -b .CVE-2026-44185
 %patch326 -p1 -b .CVE-2026-44186
+%patch327 -p1 -b .CVE-2026-46729
+%patch328 -p1 -b .CVE-2026-56153
+%patch329 -p1 -b .CVE-2026-63292
+%patch330 -p1 -b .CVE-2026-63686
+%patch331 -p1 -b .CVE-2026-56154
+%patch332 -p1 -b .CVE-2021-33193
 
 # Patch in the vendor string and the release string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -1026,6 +1044,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_sysconfdir}/rpm/macros.httpd
 
 %changelog
+* Thu Nov 19 2026 pmp <packager@ciq.com> - 2.4.6-99.3.12
+- Fix CVE-2026-46729
+- Fix CVE-2026-56153
+- Fix CVE-2026-63292
+- Fix CVE-2026-63686
+- Fix CVE-2026-56154
+- Fix CVE-2021-33193
+
 * Fri Sep 04 2026 Jason Rodriguez <jrodriguez@ciq.com> - 2.4.6-99.2.12
 - Fix CVE-2025-58098
 - Fix CVE-2026-34059
