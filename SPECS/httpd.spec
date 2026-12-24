@@ -13,7 +13,7 @@
 Summary:              Apache HTTP Server
 Name:                 httpd
 Version:              2.4.62
-Release:              4.4%{?dist}.4
+Release:              4.5%{?dist}.4
 URL:                  https://httpd.apache.org/
 Source0:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -177,6 +177,45 @@ Patch240: httpd-2.4.62-CVE-2026-121991.patch
 # CVE-2026-130807 - verbatim upstream apache/httpd 2.4.x commit 8c197121a5f6eb4471b95ff2871ef4f5dff08c76 (fixed in 2.4.72),
 # identical to RHEL 9.9 httpd-2.4.62-18.el9_9.1 and CIQ LTS 9.6
 Patch241: httpd-2.4.62-CVE-2026-130807.patch
+# CVE-2026-44119 - verbatim from RHEL 9.9 httpd-2.4.62-18.el9_9.1 (upstream 2.4.68): refuse the file() and filesize() functions in .htaccess expressions (file tests such as -f/-d stay allowed); identical to CIQ LTS 9.6
+Patch242: httpd-2.4.62-CVE-2026-44119.patch
+# CVE-2026-73636, also fixes CVE-2026-48005 and CVE-2026-73637 - verbatim from RHEL 9.9 httpd-2.4.62-18.el9_9.1
+# (upstream apache/httpd 2.4.x commit fc722c619fdf7f8eb69eb8bd4201265065cd3ac2, 2.4.69, mod_auth_digest); identical to CIQ LTS 9.6
+Patch243: httpd-2.4.62-CVE-2026-73636.patch
+# CVE-2026-63045 - verbatim from RHEL 9.9 httpd-2.4.62-18.el9_9.1 (upstream c0a3e5cbcb245022d08e490f98153f90120363ed, 2.4.69)
+Patch244: httpd-2.4.62-CVE-2026-63045.patch
+# CVE-2026-93546 - verbatim from RHEL 9.9 httpd-2.4.62-18.el9_9.1 (upstream fa8c354189597453b2c8b38e081efa9b723abd3c, 2.4.69)
+Patch245: httpd-2.4.62-CVE-2026-93546.patch
+# CVE-2026-106165 - RHEL 9.9 httpd-2.4.62-18.el9_9.1 patch (upstream ffbc46378626afdcfe70940352a8398422020bc0, 2.4.72),
+# rebased onto the CVE-2026-121991 fix above; resulting mod_ssl code matches RHEL 9.9
+Patch246: httpd-2.4.62-CVE-2026-106165.patch
+# CVE-2024-43204 - upstream 6764774d51f3dcb07e79779c64a463d3c112b53f (2.4.64), as in CIQ LTS 10.2
+Patch247: httpd-2.4.62-CVE-2024-43204.patch
+# CVE-2026-33523 - upstream 0218d4b9c1c0706df4bd7a3e3b15f71d4b66126a (2.4.67) + http_filters.c hunk of 5b934373e38b (2.4.69), as in CIQ LTS 10.2
+Patch248: httpd-2.4.62-CVE-2026-33523.patch
+# CVE-2026-29170 - upstream 04641bce75a2734ad8150f9a6bc84fc5205e852b (2.4.68), as in CIQ LTS 10.2
+Patch249: httpd-2.4.62-CVE-2026-29170.patch
+# CVE-2026-42528 - upstream a653b98099ced413982ddad6f9416e54292f4656 (2.4.69), as in CIQ LTS 10.2
+Patch250: httpd-2.4.62-CVE-2026-42528.patch
+# CVE-2026-47360 - upstream cb5163f30dd0d6bc921eeac96415a381f153ac3a (2.4.69) + regression fix dcabaef46e58 (2.4.72), as in CIQ LTS 10.2
+Patch251: httpd-2.4.62-CVE-2026-47360.patch
+# CVE-2026-59797 - upstream 1ee1c1fef2511454461b6770b204c4934a6495d8 (2.4.69), as in CIQ LTS 10.2; needs Patch242
+Patch252: httpd-2.4.62-CVE-2026-59797.patch
+# CVE-2026-79768 - upstream dce2ddbca79be74e7bcb7b8cc7a3a291cf4e9588 (2.4.69), as in CIQ LTS 10.2
+Patch253: httpd-2.4.62-CVE-2026-79768.patch
+# CVE-2026-58415 - upstream 5a00f76e12c5e1e477e902b44b42b94d9bc571ed (2.4.69), as in CIQ LTS 10.2 (context adapted)
+Patch254: httpd-2.4.62-CVE-2026-58415.patch
+# CVE-2026-128881 - upstream 5d7a81cdfd2e60470838c01fb15ea92ffb574492 (2.4.72), as in CIQ LTS 10.2
+Patch255: httpd-2.4.62-CVE-2026-128881.patch
+# CVE-2026-135118 - upstream bef97571ff8655cbc450fb14b060095976177814 (2.4.72), as in CIQ LTS 10.2
+Patch256: httpd-2.4.62-CVE-2026-135118.patch
+# CVE-2026-136280 - upstream a36e4de2eca2c5052e519150ba5280c3dcd10fae (2.4.72), as in CIQ LTS 10.2
+Patch257: httpd-2.4.62-CVE-2026-136280.patch
+# CVE-2026-140065 - upstream 132a033be85f764915ff8c5d3300da21464ed9d5 (2.4.72), as in CIQ LTS 10.2,
+# plus its 2.4.x regression fixes 513257ac17ec (PR 70411) and 717fb6264d3c (resumed sessions)
+Patch258: httpd-2.4.62-CVE-2026-140065.patch
+# CVE-2026-130902 - upstream 5e6376343c9ab53435538b67328b0cf226252147 (2.4.72), as in CIQ LTS 10.2
+Patch259: httpd-2.4.62-CVE-2026-130902.patch
 
 License:              ASL 2.0
 BuildRequires:        gcc, autoconf, pkgconfig, findutils, xmlto
@@ -370,6 +409,24 @@ written in the Lua programming language.
 %patch239 -p1 -b .CVE-2026-56154
 %patch240 -p1 -b .CVE-2026-121991
 %patch241 -p1 -b .CVE-2026-130807
+%patch242 -p1 -b .CVE-2026-44119
+%patch243 -p1 -b .CVE-2026-73636
+%patch244 -p1 -b .CVE-2026-63045
+%patch245 -p1 -b .CVE-2026-93546
+%patch246 -p1 -b .CVE-2026-106165
+%patch247 -p1 -b .CVE-2024-43204
+%patch248 -p1 -b .CVE-2026-33523
+%patch249 -p1 -b .CVE-2026-29170
+%patch250 -p1 -b .CVE-2026-42528
+%patch251 -p1 -b .CVE-2026-47360
+%patch252 -p1 -b .CVE-2026-59797
+%patch253 -p1 -b .CVE-2026-79768
+%patch254 -p1 -b .CVE-2026-58415
+%patch255 -p1 -b .CVE-2026-128881
+%patch256 -p1 -b .CVE-2026-135118
+%patch257 -p1 -b .CVE-2026-136280
+%patch258 -p1 -b .CVE-2026-140065
+%patch259 -p1 -b .CVE-2026-130902
 
 # Patch in the vendor string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -931,6 +988,28 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Thu Dec 24 2026 Jeff Uphoff <juphoff@ciq.com> - 2.4.62-4.5.4
+- Fix CVE-2026-44119: .htaccess expressions can read files as the httpd user
+- Fix CVE-2026-73636, CVE-2026-48005, CVE-2026-73637: mod_auth_digest nonce
+  replay, forged-header re-authentication and concurrent-request state
+  corruption
+- Fix CVE-2026-63045: mod_proxy_ftp PASV reply address not validated
+- Fix CVE-2026-93546: mod_dav_fs integer overflow with many XML namespaces
+- Fix CVE-2026-106165: mod_ssl HTTP/2 per-location authentication bypass
+- Fix CVE-2024-43204: mod_headers Content-Type SSRF with mod_proxy
+- Fix CVE-2026-33523: HTTP response splitting via forwarded status line
+- Fix CVE-2026-29170: mod_proxy_ftp directory listing XSS
+- Fix CVE-2026-42528: mod_dav shared lock overflow
+- Fix CVE-2026-47360: mod_session_cookie cookie kept across internal redirect
+- Fix CVE-2026-59797: mod_ssl SSLRequire file functions in .htaccess
+- Fix CVE-2026-79768: mod_userdir single-dot path information disclosure
+- Fix CVE-2026-58415: mod_dav_fs .DAV state directory readable via GET
+- Fix CVE-2026-128881: mod_authn_socache race conditions
+- Fix CVE-2026-135118: mod_authnz_ldap cached DN comparison authorization
+- Fix CVE-2026-136280: event MPM defer_linger_chain use-after-free
+- Fix CVE-2026-140065: mod_ssl per-directory SSLVerifyDepth bypass
+- Fix CVE-2026-130902: htcacheclean symlink race when run as root
+
 * Thu Dec 24 2026 Jeff Uphoff <juphoff@ciq.com> - 2.4.62-4.4.4
 - Fix CVE-2026-121991: mod_ssl use-after-free with a late client certificate
   and per-directory SSLVerifyClient
