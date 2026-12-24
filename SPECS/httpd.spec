@@ -13,7 +13,7 @@
 Summary:              Apache HTTP Server
 Name:                 httpd
 Version:              2.4.62
-Release:              4.3%{?dist}.4
+Release:              4.4%{?dist}.4
 URL:                  https://httpd.apache.org/
 Source0:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:              https://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2.asc
@@ -170,6 +170,13 @@ Patch237: httpd-2.4.62-CVE-2026-63686.patch
 Patch238: httpd-2.4.62-CVE-2026-63718.patch
 # CVE-2026-56154 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/httpd/-/raw/r9/SOURCES/httpd-2.4.62-CVE-2026-56154.patch
 Patch239: httpd-2.4.62-CVE-2026-56154.patch
+# CVE-2026-121991 - upstream apache/httpd 2.4.x commit 3223ae017bad2f5b205216213e72be7ae90ce378 (fixed in 2.4.72),
+# as adapted for 2.4.62 in CIQ LTS 9.6: links the request with modssl_set_app_data2() (Red Hat's 9.9 patch uses a helper
+# from an unrelated CVE fix) and omits comment-only hunks; code otherwise identical to RHEL 9.9 httpd-2.4.62-18.el9_9.1
+Patch240: httpd-2.4.62-CVE-2026-121991.patch
+# CVE-2026-130807 - verbatim upstream apache/httpd 2.4.x commit 8c197121a5f6eb4471b95ff2871ef4f5dff08c76 (fixed in 2.4.72),
+# identical to RHEL 9.9 httpd-2.4.62-18.el9_9.1 and CIQ LTS 9.6
+Patch241: httpd-2.4.62-CVE-2026-130807.patch
 
 License:              ASL 2.0
 BuildRequires:        gcc, autoconf, pkgconfig, findutils, xmlto
@@ -361,6 +368,8 @@ written in the Lua programming language.
 %patch237 -p1 -b .CVE-2026-63686
 %patch238 -p1 -b .CVE-2026-63718
 %patch239 -p1 -b .CVE-2026-56154
+%patch240 -p1 -b .CVE-2026-121991
+%patch241 -p1 -b .CVE-2026-130807
 
 # Patch in the vendor string
 sed -i '/^#define PLATFORM/s/Unix/%{vstring}/' os/unix/os.h
@@ -922,6 +931,11 @@ exit $rv
 %{_rpmconfigdir}/macros.d/macros.httpd
 
 %changelog
+* Thu Dec 24 2026 Jeff Uphoff <juphoff@ciq.com> - 2.4.62-4.4.4
+- Fix CVE-2026-121991: mod_ssl use-after-free with a late client certificate
+  and per-directory SSLVerifyClient
+- Fix CVE-2026-130807: mod_ssl use-after-free in connection shutdown with HTTP/2
+
 * Mon Dec 14 2026 pmp <packager@ciq.com> - 2.4.62-4.3.4
 - Fix CVE-2026-43951
 - Fix CVE-2026-29167
